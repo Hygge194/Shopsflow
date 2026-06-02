@@ -41,6 +41,10 @@ public class Product {
     @Column(updatable = false)
     private Instant createdAt;
 
+    @Version
+    @Column(nullable = false)
+    private Long version;
+
     @ManyToMany
     @JoinTable(
         name = "product_categories",

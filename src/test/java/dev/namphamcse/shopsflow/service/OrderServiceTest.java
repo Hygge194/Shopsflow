@@ -16,6 +16,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 
 import dev.namphamcse.shopsflow.dto.response.OrderResponse;
 import dev.namphamcse.shopsflow.entity.CartItem;
@@ -129,6 +130,24 @@ class OrderServiceTest {
         verify(productRepo).save(other);
         assertEquals(3, product.getStockQuantity());
         assertEquals(6, other.getStockQuantity());
+    }
+
+    @Test
+    void placeOrder_propagatesOptimisticLockingFailure_whenProductVersionConflict() {
+        CartItem item = new CartItem(user, product, 2);
+        ObjectOptimisticLockingFailureException conflict =
+                new ObjectOptimisticLockingFailureException(Product.class, product.getId());
+
+        when(cartItemRepo.findByUser(user)).thenReturn(List.of(item));
+        when(productRepo.save(product)).thenThrow(conflict);
+
+        ObjectOptimisticLockingFailureException ex = assertThrows(
+                ObjectOptimisticLockingFailureException.class,
+                () -> orderService.placeOrder(user));
+
+        assertEquals(conflict, ex);
+        verify(orderRepo, never()).save(any());
+        verify(cartItemRepo, never()).deleteByUser(any());
     }
 
 
