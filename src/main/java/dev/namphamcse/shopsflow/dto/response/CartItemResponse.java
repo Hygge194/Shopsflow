@@ -12,8 +12,11 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CartItemResponse {
+    private Long itemId;
     private Long productId;
     private String productName;
+    private String imageUrl;
+    private Integer stockQuantity;
     private BigDecimal unitPrice;
     private Integer quantity;
     private BigDecimal subtotal;

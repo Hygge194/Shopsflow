@@ -15,8 +15,11 @@ public class CartMapper {
         Product p = item.getProduct();
         BigDecimal subtotal = p.getPrice().multiply(BigDecimal.valueOf(item.getQuantity()));
         return new CartItemResponse(
+            item.getId(),
             p.getId(),
             p.getName(),
+            p.getImageUrl(),
+            p.getStockQuantity(),
             p.getPrice(),
             item.getQuantity(),
             subtotal
