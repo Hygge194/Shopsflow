@@ -37,7 +37,8 @@ public class OrderMapper {
             order.getTotalAmount(), 
             totalItems,
             order.getCreatedAt(),
-            itemResponses
+            itemResponses,
+            order.getVnpayTransId()
         );
     }
 }
