@@ -21,4 +21,5 @@ public class OrderResponse {
     private Integer totalItems;
     private Instant createdAt;
     private List<OrderItemResponse> items;
+    private String vnpayTransId;
 }

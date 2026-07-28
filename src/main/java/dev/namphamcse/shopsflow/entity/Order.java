@@ -34,6 +34,9 @@ public class Order {
     @Column(updatable = false)
     private Instant createdAt;
 
+    @Column(name = "vnpay_trans_id")
+    private String vnpayTransId;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
