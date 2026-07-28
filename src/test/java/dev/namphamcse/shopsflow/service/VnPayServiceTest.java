@@ -226,8 +226,11 @@ class VnPayServiceTest {
         while (itr.hasNext()) {
             Map.Entry<String, String> entry = itr.next();
             try {
-                String key = URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8.toString()).replace("+", "%20");
-                String val = URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8.toString()).replace("+", "%20");
+                // Match the exact canonical form used by VnPayService when it
+                // verifies an IPN signature. In particular, spaces stay as
+                // '+' rather than being changed to '%20'.
+                String key = URLEncoder.encode(entry.getKey(), StandardCharsets.US_ASCII.toString());
+                String val = URLEncoder.encode(entry.getValue(), StandardCharsets.US_ASCII.toString());
                 hashData.append(key).append('=').append(val);
             } catch (Exception e) {
                 // Ignore
